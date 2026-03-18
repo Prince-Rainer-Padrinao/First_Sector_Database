@@ -15,11 +15,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $income_level = $_POST['income_level'];
     $date_registered = $_POST['date_registered'];
 
-    // Dropdown fields (using ?? to handle hidden/empty fields safely)
-   // Get the main sector
-    // $sector = $_POST['sector'];
-
-    // Initialize all extra fields as empty/NA
     $disability_type = 'NA';
     $youth_status = '';
     $solo_parent_status = '';
@@ -30,7 +25,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $farmer_status = '';
     $fisherfolk_status = '';
 
-    // Only fill the variable if that specific sector was chosen
     if ($sector == 'PWD') { $disability_type = $_POST['disability_type']; }
     if ($sector == 'Youth') { $youth_status = $_POST['youth_status']; }
     if ($sector == 'Solo Parent') { $solo_parent_status = $_POST['solo_parent_status']; }
@@ -174,53 +168,64 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <label>Barangay:</label> <input type="text" name="barangay"><br><br>
         <label>Contact No.:</label> <input type="text" name="contact_no"><br><br>
         <label>Occupation:</label> <input type="text" name="occupation"><br><br>
-        <label>Income Level:</label> <input type="text" name="income_level"><br><br>
+        
+        <label>Income Level:</label>
+        <select name="income_level">
+            <option value="below 10k">below 10k</option>
+            <option value="11k-20k">11k-20k</option>
+            <option value="21k-30k">21k-30k</option>
+            <option value="31k-40k">31k-40k</option>
+            <option value="41k-50k">41k-50k</option>
+            <option value="50k-100k">50k-100k</option>
+            <option value="100k above">100k above</option>
+        </select><br><br>
+        
         <label>Date Registered:</label> <input type="date" name="date_registered"><br><br>
 
         <button type="button" onclick="autofill()">Autofill (Test)</button>
-<input type="submit" value="Save Profile">
         <input type="submit" value="Save Profile">
     </form>
 
     <script>
         function autofill() {
-    // Basic Details
-    document.getElementsByName('last_name')[0].value = "Dela Cruz";
-    document.getElementsByName('first_name')[0].value = "Juan";
-    document.getElementsByName('sex')[0].value = "M";
-    document.getElementsByName('age')[0].value = "25";
-    document.getElementsByName('birthdate')[0].value = "2001-01-01";
-    document.getElementsByName('civil_status')[0].value = "Single";
-    document.getElementsByName('barangay')[0].value = "San Jose";
-    document.getElementsByName('contact_no')[0].value = "09123456789";
-    document.getElementsByName('occupation')[0].value = "Testing";
-    document.getElementsByName('income_level')[0].value = "Low";
-    document.getElementsByName('date_registered')[0].value = new Date().toISOString().split('T')[0];
+            // Basic Details
+            document.getElementsByName('last_name')[0].value = "Dela Cruz";
+            document.getElementsByName('first_name')[0].value = "Juan";
+            document.getElementsByName('sex')[0].value = "M";
+            document.getElementsByName('age')[0].value = "25";
+            document.getElementsByName('birthdate')[0].value = "2001-01-01";
+            document.getElementsByName('civil_status')[0].value = "Single";
+            document.getElementsByName('barangay')[0].value = "San Jose";
+            document.getElementsByName('contact_no')[0].value = "09123456789";
+            document.getElementsByName('occupation')[0].value = "Testing";
+            document.getElementsByName('income_level')[0].value = "below 10k";
+            document.getElementsByName('date_registered')[0].value = new Date().toISOString().split('T')[0];
 
-    // Pick a sector and trigger the dropdown visibility
-    let sectorSelect = document.getElementById('sector');
-    sectorSelect.value = "PWD"; 
-    toggleFields(); // This makes sure the PWD fields show up
-    
-    // Fill a dynamic field
-    document.getElementsByName('disability_type')[0].value = "Physical Disability";
-}
-    function toggleFields() {
-        // Hide all extra fields first
-        let groups = document.getElementsByClassName('sector-group');
-        for (let i = 0; i < groups.length; i++) {
-            groups[i].style.display = 'none';
+            // Pick a sector and trigger the dropdown visibility
+            let sectorSelect = document.getElementById('sector');
+            sectorSelect.value = "PWD"; 
+            toggleFields(); 
+            
+            // Fill a dynamic field
+            document.getElementsByName('disability_type')[0].value = "Physical Disability";
         }
-        
-        // Get the chosen sector
-        let sector = document.getElementById('sector').value;
-        
-        // Show the matching fields if they exist
-        let activeGroup = document.getElementById(sector + '_fields');
-        if (activeGroup) {
-            activeGroup.style.display = 'block';
+
+        function toggleFields() {
+            // Hide all extra fields first
+            let groups = document.getElementsByClassName('sector-group');
+            for (let i = 0; i < groups.length; i++) {
+                groups[i].style.display = 'none';
+            }
+            
+            // Get the chosen sector
+            let sector = document.getElementById('sector').value;
+            
+            // Show the matching fields if they exist
+            let activeGroup = document.getElementById(sector + '_fields');
+            if (activeGroup) {
+                activeGroup.style.display = 'block';
+            }
         }
-    }
     </script>
 </body>
 </html>
