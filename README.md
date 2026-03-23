@@ -36,3 +36,48 @@ CREATE TABLE IF NOT EXISTS profiles (
     farmer_status VARCHAR(100) DEFAULT 'N/A',
     fisherfolk_status VARCHAR(100) DEFAULT 'N/A'
 );
+
+================== ADDITIONALS =============
+
+-- 1. GFPS Members Table
+CREATE TABLE IF NOT EXISTS gfps_members (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    gfps_id VARCHAR(50),
+    last_name VARCHAR(100),
+    first_name VARCHAR(100),
+    sex VARCHAR(10),
+    age INT,
+    department VARCHAR(100),
+    position VARCHAR(100),
+    gfps_role VARCHAR(100),
+    contact_number VARCHAR(50),
+    email VARCHAR(100),
+    date_designated DATE
+);
+
+-- 2. LGU Employees Table
+CREATE TABLE IF NOT EXISTS lgu_employees (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    employee_id VARCHAR(50),
+    last_name VARCHAR(100),
+    first_name VARCHAR(100),
+    sex VARCHAR(10),
+    age INT,
+    civil_status VARCHAR(50),
+    department VARCHAR(100),
+    position_title VARCHAR(100),
+    employment_status VARCHAR(50),
+    salary_grade VARCHAR(20),
+    years_in_service INT,
+    is_leadership_position VARCHAR(10) DEFAULT 'No' -- Helps with your Image 5 summary
+);
+
+-- 3. Training/Capacity Building Table
+CREATE TABLE IF NOT EXISTS capacity_trainings (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    training_title VARCHAR(200),
+    participants_male INT DEFAULT 0,
+    participants_female INT DEFAULT 0,
+    office VARCHAR(100),
+    date_conducted DATE
+);
