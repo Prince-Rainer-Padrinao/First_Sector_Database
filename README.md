@@ -81,3 +81,13 @@ CREATE TABLE IF NOT EXISTS capacity_trainings (
     office VARCHAR(100),
     date_conducted DATE
 );
+
+That's a very real problem. This crash usually happens if the PC is turned off or loses power while XAMPP is still running in the background.
+
+**The easy prevention:**
+Tell the staff to always click **Stop** on Apache and MySQL, and then click **Quit** on the XAMPP control panel before shutting down the computer. 
+
+**The permanent fail-safe:**
+To make sure they survive after you leave, we can make a one-click "Fix Database" button. We'll put a shortcut right on their desktop. If it ever breaks, they just double-click it, and it does that whole folder copy-paste fix automatically behind the scenes.
+
+Want me to show you how to make that clickable file?
