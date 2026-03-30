@@ -24,6 +24,7 @@
 <div class="container">
     <h2>GAD Database: Master Registry</h2>
     <p>Select an action below to get started.</p>
+    
 
     <a href="dashboard.php" class="dash-btn">📊 Open Master Dashboard</a>
 
@@ -69,11 +70,26 @@
             <h3>👁️ View Training</h3>
             <p>Manage Logs</p>
         </a>
-        <a href="lgu_dashboard.php" class="card" style="border: 2px solid #3498db;">
-            <h3>📊 Dashboard</h3>
-            <p>View Summary Report</p>
-        </a>
+        
+
+        
     </div>
+    <h3 class="section-title">Export All Data</h3>
+    <div class="menu-cards"> 
+        <a href="lgu_dashboard.php" class="card" style="border: 2px solid #3498db;">
+        <h3>📊 Dashboard</h3>
+        <p>View Summary Report</p>
+    </a>
+    <a href="export_csv.php" class="button card" style="border: 2px solid #000000;"> <h3>📥 Export All Data</h3> <p> (CSV/ZIP)</p></a>
+    <a href="import_csvALL.php" class="button card" style="border: 2px solid #000000;"> <h3>📤 Import CSV Data</h3> <p> (CSV/ZIP)</p></a>
+    
+    </div>
+    <div class="admin-tools" style="margin-top: 30px; text-align: center;">
+    <h3>Database Tools</h3>
+    <a href="export_csv.php" class="button" style="background: #f39c12;">📥 Export Database (ZIP)</a>
+    <a href="import_csv.php" class="button" style="background: #3498db; margin-left: 10px;"></a>
+</div>
+
 </div>
 
 </body>
